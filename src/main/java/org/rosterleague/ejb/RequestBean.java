@@ -512,6 +512,7 @@ public class RequestBean implements Request, Serializable {
 
     @Override
     public void clearAllEntities() {
+        em.createQuery("DELETE FROM Game").executeUpdate();
         em.createQuery("DELETE FROM Player").executeUpdate();
         em.createQuery("DELETE FROM Team").executeUpdate();
         em.createQuery("DELETE FROM League").executeUpdate();
